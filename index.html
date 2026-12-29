@@ -20,7 +20,7 @@ body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-paddin
   --gold-fill:linear-gradient(135deg,var(--gold),#d6ac65);
   --bg:#49362e; --bg2:#564138; --panel:#543f35; --panel2:#61493c;
   --line:rgba(237,202,135,.28); --linesoft:rgba(237,202,135,.14);
-  --gold:#edca87; --champ:var(--gold); --ivory:#f4ecdc; --muted:#f0dfc8; --faint:#e3ceb2;
+  --gold:#edca87; --champ:var(--gold); --ivory:#f4ecdc; --muted:#fff6e7; --faint:#faebd6;
   --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Avenir Next","Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
@@ -29,13 +29,13 @@ body{margin:0;background:radial-gradient(1100px 520px at 50% -180px,rgba(237,202
 a{color:inherit}
 .wrap{max-width:700px;margin:0 auto;padding:0 20px 72px}
 .identity{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:min(86svh,780px);display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:56px max(22px,calc((100vw - 700px)/2 + 20px)) 38px;overflow:hidden;isolation:isolate}
-.portrait{position:absolute;inset:0;z-index:-1}
+.portrait{position:absolute;inset:0;z-index:0}
 .portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(73,54,46,.04) 34%,rgba(73,54,46,.38) 62%,rgba(73,54,46,.92) 100%),linear-gradient(90deg,rgba(73,54,46,.34),transparent 58%)}
 .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
 @media(min-width:900px){
   .identity{min-height:820px;justify-content:center;background:radial-gradient(720px 460px at 18% 30%,rgba(237,202,135,.17),transparent 68%),var(--bg)}
   .portrait{left:auto;width:56vw;max-width:820px}
-  .portrait::after{background:linear-gradient(90deg,var(--bg) 0,rgba(73,54,46,.55) 12%,transparent 30%),linear-gradient(180deg,transparent 58%,rgba(73,54,46,.5) 100%)}
+  .portrait::after{background:linear-gradient(90deg,var(--bg) 0,rgba(73,54,46,.55) 12%,transparent 30%),linear-gradient(180deg,transparent 58%,var(--bg) 100%)}
   .portrait img{object-position:50% 12%}
   .tagline{max-width:26rem}
 }
@@ -88,7 +88,6 @@ footer .signoff{font-family:var(--serif);font-style:italic;font-size:1.3rem;colo
 footer p{margin:4px 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 html{overflow-x:clip}
-body{--faint:#ead7bd}
 
 
 .arrow{display:flex;align-items:center}
@@ -115,7 +114,7 @@ section{scroll-margin-top:28px}
  .identity{min-height:clamp(625px,86svh,850px);padding-top:clamp(285px,75vw,450px);padding-bottom:28px}
  .portrait:after{background:linear-gradient(transparent 28%,rgba(73,54,46,.24) 42%,rgba(73,54,46,.87) 73%,var(--bg))}
  .portrait img{object-position:50% 18%}
- 
+
  .tagline{font-size:1rem}
 }
 @media(max-width:619px){
@@ -127,9 +126,9 @@ section{scroll-margin-top:28px}
  .reel p,.shop-link p{line-height:1.4}
  .brand-box{padding:28px 16px 12px}
  .brand-actions .btn{width:100%;max-width:300px;padding-inline:10px}
- 
- 
- 
+
+
+
  .play{height:35px;width:35px}
  .reel{gap:10px}
  section{margin-top:42px}
@@ -137,7 +136,7 @@ section{scroll-margin-top:28px}
 @media(max-width:360px){.identity{padding-inline:16px}}
 @media(max-width:899px){
  .identity{width:calc(100% + 32px);margin-left:-16px;padding-inline:20px}
- 
+
 }
 @media(min-width:620px) and (max-width:899px){.identity{width:calc(100% + 40px);margin-left:-20px;padding-inline:36px}}
 
@@ -163,7 +162,7 @@ section{scroll-margin-top:28px}
 
 
 .links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:3px;padding:13px 0;margin-top:16px;position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 8px 14px -12px #000a}
-.links a{font:500 11.5px/1.2 var(--sans);letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;text-decoration:none;color:var(--champ);padding:13px 10px;border-radius:7px;transition:background-color .2s,color .2s}
+.links a{font:500 11.5px/1.2 var(--sans);letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;text-decoration:none;color:var(--champ);padding:13px 10px;border-radius:7px;transition:border-color .2s}
 .links a:hover,.links a:focus-visible{background:var(--panel2);color:var(--ivory)}
 .links a[aria-current]{background:var(--gold-fill);color:#241a0d}
 .wrap section[id]{scroll-margin-top:var(--nav-offset,86px)}
@@ -181,11 +180,10 @@ section{scroll-margin-top:28px}
 #portraits{padding:0;margin:0;gap:0;border-radius:18px;background:var(--panel);box-shadow:0 16px 36px #0004}
 #portraits:not(.carousel){display:flex;overflow-x:auto}
 #portraits .slide,#portraits:not(.carousel) img{flex:0 0 100%;aspect-ratio:4/5;position:relative;overflow:hidden}
-#portraits .slide img{position:absolute;inset:0}
+#portraits .slide img{position:relative;z-index:1}
 #portraits img{width:100%;height:100%;object-fit:contain;display:block}
-#portraits .slide:before{content:"";position:absolute;inset:-16px;background:var(--photo) center/cover;filter:blur(15px);z-index:-1}
-#portraits .slide{isolation:isolate}
-#portraits .slide:after{content:"";position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(8px);background:#49362e99;mask-image:linear-gradient(90deg,black,transparent 10%,transparent 90%,black),linear-gradient(black,transparent 6%,transparent 94%,black)}
+#portraits .slide{display:block;isolation:isolate;background:#f7efe6 center/contain no-repeat}
+#portraits .slide:after{z-index:2;content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 26px 5px #49362e80}
 #rotation{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#49362ecc;color:var(--champ);border:1px solid var(--line);cursor:pointer}
 #rotation svg{width:20px;display:block;margin:auto;fill:currentColor}
 @media(prefers-reduced-motion:no-preference){
@@ -202,6 +200,33 @@ section{scroll-margin-top:28px}
 .socials a:is(:hover,:focus-visible) span{border-color:var(--gold);background:var(--panel2);transform:translateY(-2px)}
 .socials svg{width:21px;height:21px;fill:currentColor}
 @media(max-width:600px){.socials{margin-left:0;max-width:320px}.socials span{max-width:44px}}
+
+.identity>:not(.portrait){position:relative;z-index:1}
+.identity .socials a{text-decoration:none}
+.links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:8px 0}
+.links a{display:grid;place-items:center;text-align:center;white-space:normal;padding:6px 2px;min-height:39px;border:1px solid #edca8799;background:#604937;color:#ffebbd;letter-spacing:.015em;font-size:11px;font-weight:600}
+.links a:is(:hover,:focus-visible){background:#74563c;color:white}
+.links a[aria-current]{background:var(--gold-fill);color:#241a0d}
+.section-head p,.brand-box p,footer,.tagline{font-weight:400;color:var(--muted)}
+.reel,.shop-link{padding:10px;gap:12px}
+.thumb{flex:none;display:block;width:82px;height:82px;border-radius:11px;object-fit:contain;background:#fff}
+.reel .thumb{width:96px;height:110px;object-fit:cover;object-position:center 38%}
+.illustration{background:#fff6e6;padding:13px;color:#80532a}
+.shop-link h3{font-size:1.2rem}
+.shop-link p,.reel p{font-size:.9rem;line-height:1.35;font-weight:500}
+.reel .arrow,.shop-link .arrow{padding-right:3px}
+.shop-link span,.reel span{min-width:0;overflow-wrap:anywhere}
+.carousel .arrow{min-width:20px}
+@media(max-width:740px){
+ .links{grid-template-columns:repeat(3,minmax(0,1fr));padding:5px 0;gap:4px}
+ .links a{font-size:clamp(10px,2.8vw,11px);min-height:32px;padding:4px 1px;letter-spacing:0}
+}
+@media(max-width:370px){
+ .links a{font-size:9px}
+ .reel,.shop-link{gap:8px;padding:8px}
+ .reel .thumb,.thumb{width:68px;height:82px}
+ .reel h3,.shop-link h3{font-size:1.1rem}
+}
 </style>
 
 </head>
@@ -209,7 +234,7 @@ section{scroll-margin-top:28px}
 <main class="wrap">
 <header>
   <div class="identity">
-    <div class="portrait"><img src="hero-143445.jpg" alt="Adiat Oke smiling on the staircase of her home, wearing a beige knit top and leopard print skirt" /></div>
+    <div class="portrait"><img width="854" height="1280" fetchpriority="high" src="hero-143445.jpg" alt="Adiat Oke smiling on the staircase of her home, wearing a beige knit top and leopard print skirt" /></div>
     <h1>Adiat<em>Oke</em></h1>
     <p class="tagline"><strong>Luxury home, lifestyle &amp; family.</strong> Soft living, intentional living, family at the heart of it all, and a clean, beautiful home, always.</p>
     <nav class="socials" aria-label="Follow AdiatOke">
@@ -227,7 +252,7 @@ section{scroll-margin-top:28px}
   <a href="#loved">Home reveals</a>
   <a href="#family">My family</a>
   <a href="#finds">Shop my finds</a>
-  <a href="https://interiorculturebyadiatoke.com" target="_blank" rel="noopener">My website</a>
+  <a href="https://interiorculturebyadiatoke.com" target="_blank" rel="noopener">Interior Culture</a>
   <a href="#brands">Work with me</a>
 </nav>
 
@@ -245,16 +270,16 @@ section{scroll-margin-top:28px}
   <div class="section-head">
     <div class="rule" aria-hidden="true"><i></i></div>
     <h2>Most loved <em>reveals</em></h2>
-    <p>Start here if you are new, my lovely. Every reveal from my MY HOME series is here, room by room, alongside the transformations everyone talks about.</p>
+    <p>Watch the short reveals and first reactions on Instagram.</p>
   </div>
   <div class="reels" id="reels">
-    <a class="reel" href="https://www.instagram.com/reel/Dd9LFpqMRT7/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>A client sees his transformed home</h3><p>124K views · the reaction says everything</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/Df2nSNyRy-e/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: hallway &amp; landing revamp</h3><p>66K views · beige, black, rich brown and gold</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/Df9x5dUxmqJ/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: oxblood bedroom transformation</h3><p>31K views · bold, sophisticated, unapologetically glam</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/DgGDch-xTFl/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: kitchen refresh</h3><p>22K views · green dining chairs, beige barstools, gold details</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/DgPjQ3UR25H/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: living room refresh</h3><p>24K views · intentional upgrades, a fresh perspective</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/DgX-ZKMxBQK/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: bedroom reveal, a new era</h3><p>38K views · beige, cream and gold, soft and elegant</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/DffF-_2MKVu/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>Burgundy velvet, gold details</h3><p>26K views · fashion in a luxurious interior</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/Dd9LFpqMRT7/" target="_blank" rel="noopener"><img class="thumb" src="reel-0.jpg" alt="" width="96" height="96"><span><h3>A client sees his transformed home</h3><p>124K views · the reaction says everything</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/Df2nSNyRy-e/" target="_blank" rel="noopener"><img class="thumb" src="reel-1.jpg" alt="" width="96" height="96"><span><h3>Hallway &amp; landing revamp</h3><p>66K views · beige, black, rich brown and gold</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/Df9x5dUxmqJ/" target="_blank" rel="noopener"><img class="thumb" src="reel-2.jpg" alt="" width="96" height="96"><span><h3>Oxblood bedroom transformation</h3><p>31K views · bold, sophisticated, unapologetically glam</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DgGDch-xTFl/" target="_blank" rel="noopener"><img class="thumb" src="reel-3.jpg" alt="" width="96" height="96"><span><h3>Kitchen refresh</h3><p>22K views · green dining chairs, beige barstools, gold details</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DgPjQ3UR25H/" target="_blank" rel="noopener"><img class="thumb" src="reel-4.jpg" alt="" width="96" height="96"><span><h3>Living room refresh</h3><p>24K views · intentional upgrades, a fresh perspective</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DgX-ZKMxBQK/" target="_blank" rel="noopener"><img class="thumb" src="reel-5.jpg" alt="" width="96" height="96"><span><h3>Bedroom reveal, a new era</h3><p>38K views · beige, cream and gold, soft and elegant</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DffF-_2MKVu/" target="_blank" rel="noopener"><img class="thumb" src="reel-6.jpg" alt="" width="96" height="96"><span><h3>Burgundy velvet, gold details</h3><p>26K views · fashion in a luxurious interior</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
   </div><div class="controls" hidden><button aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="polite"></output><button aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
@@ -264,7 +289,7 @@ section{scroll-margin-top:28px}
     <h2 id="family-title">My <em>family</em></h2>
   </div>
   <div class="family-frame">
-    <div id="portraits" tabindex="0" aria-label="Family photos"><img src="family-1.jpg" width="1024" height="1280" alt="Father and daughter smiling at each other in matching denim" loading="lazy" decoding="async"><img src="family-2.jpg" width="853" height="1280" alt="A girl in a blue dress and matching headband" loading="lazy" decoding="async"><img src="family-3.jpg" width="1024" height="1280" alt="Two siblings posing together in white" loading="lazy" decoding="async"><img src="family-4.jpg" width="1024" height="1280" alt="A family portrait in white" loading="lazy" decoding="async"></div>
+    <div id="portraits" tabindex="0" aria-label="Family photos"><img src="family-1.jpg" width="1024" height="1280" alt="Father and daughter smiling at each other in matching denim"><img src="family-2.jpg" width="853" height="1280" alt="A girl in a blue dress and matching headband"><img src="family-3.jpg" width="1024" height="1280" alt="Two siblings posing together in white"><img src="family-4.jpg" width="1024" height="1280" alt="A family portrait in white"></div>
     <div class="controls" hidden><button aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="off"></output><button aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <button id="rotation" hidden type="button" aria-label="Pause slideshow">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
@@ -276,29 +301,28 @@ section{scroll-margin-top:28px}
   <div class="section-head">
     <div class="rule" aria-hidden="true"><i></i></div>
     <h2>Shop <em>my finds</em></h2>
-    <p>All of them, gathered together. Tap a find below to shop it directly.</p>
+    <p>Shop the pieces I use at home and the little things I love.</p>
   </div>
   <div class="shop-links" id="shop-links">
-    <a class="shop-link" href="https://on.ltk.com/+gaXQBXSS3vwqikbzQZTsUg" target="_blank" rel="noopener sponsored"><span><h3>Shop the Doormat</h3><p>Tap to shop my doormat</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+iRKija1TDsaX2b6_tA9wiQ" target="_blank" rel="noopener sponsored"><span><h3>Shop the Plant</h3><p>Tap to shop my plant</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+lpjjkRcGzl9LB0jKIAOQ_w" target="_blank" rel="noopener sponsored"><span><h3>Shop Adoniah’s Shoe Box</h3><p>Shoe storage organiser, holds 16 pairs</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+CiFnY9nlKvG2omUmWl4B4g" target="_blank" rel="noopener sponsored"><span><h3>Shop the Diffuser</h3><p>Maison Parfum Rouge scented diffuser, 2L</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+brzmmMeJv2i3_c8DliZB4Q" target="_blank" rel="noopener sponsored"><span><h3>Shop the Round Handle</h3><p>Tap to shop my round handle</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+KrjpD5jlrSU_rwsvZEeEUQ" target="_blank" rel="noopener sponsored"><span><h3>Shop the Stairs Basket</h3><p>Foldable stair basket with cotton handles</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+HycgNWDBYwaA42lVd2WvOQ" target="_blank" rel="noopener sponsored"><span><h3>Shop the Velvet Dress</h3><p>Karen Millen velvet and satin mini dress, the burgundy one you loved, linked in black</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+IagXwHjzDrFcWY9AZXtG0Q" target="_blank" rel="noopener sponsored"><span><h3>Shop the Kids’ Trainers</h3><p>M&amp;S chunky Freshfeet riptape trainers</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+fpTFgDUbopQPBMEUMkn1Bw" target="_blank" rel="noopener sponsored"><span><h3>Shop the Cabinet Handles</h3><p>My kitchen cabinet handles</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+ZTOTdAT4oEN9XbZzdQZoCg" target="_blank" rel="noopener sponsored"><span><h3>Shop the Lunch Box</h3><p>Tap to shop this lunch box</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+BLkJUO7pgm2EA_9pvK0bBw" target="_blank" rel="noopener sponsored"><span><h3>Shop the Other Lunch Box</h3><p>Tap to shop the second lunch box</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+OM50KvU_-zIu4RxRewE7_g" target="_blank" rel="noopener sponsored"><span><h3>Shop the QV Body Wash</h3><p>Tap to shop the QV body wash</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+EfZBHDMnuJj9xYyi7X79Ig" target="_blank" rel="noopener sponsored"><span><h3>Shop the QV Body Cream</h3><p>Tap to shop the QV body cream</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+XyDmZV24UnJKbf7uIStqkQ" target="_blank" rel="noopener sponsored"><span><h3>Shop the Gold Bathroom Tap</h3><p>Tap to shop my gold bathroom tap</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+ZNC0oXT5iO0G040k8M3jnw" target="_blank" rel="noopener sponsored"><span><h3>Shop the Crystal Chandelier</h3><p>Tap to shop my crystal chandelier</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+Obtdz2Ohsxk0fgmHJMB_9A" target="_blank" rel="noopener sponsored"><span><h3>Shop the Wooden Spoon</h3><p>Tap to shop the wooden spoon</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+qtlaVgcgXsmstJJs1P2Q7A" target="_blank" rel="noopener sponsored"><span><h3>Shop the Touch Up Paint Pen</h3><p>Tap to shop the touch up paint pen</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+Vai41lX03kfBSCi4hxFoiw" target="_blank" rel="noopener sponsored"><span><h3>Shop the Organiser</h3><p>Tap to shop the organiser</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+VLjkjsd45VkXSQvanhQIUg" target="_blank" rel="noopener sponsored"><span><h3>Shop the Wall Light</h3><p>Tap to shop my wall light</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="shop-link" href="https://on.ltk.com/+bmwjU5tmrcy-9kjt1wEl-Q" target="_blank" rel="noopener sponsored"><span><h3>Shop the Wall Light</h3><p>Tap to shop my wall light</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+lpjjkRcGzl9LB0jKIAOQ_w" target="_blank" rel="noopener sponsored"><img class="thumb" src="find-3.jpg" alt="" width="96" height="96"><span><h3>Shoe organiser</h3><p>Storivo · 16 pairs</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+KrjpD5jlrSU_rwsvZEeEUQ" target="_blank" rel="noopener sponsored"><img class="thumb" src="find-6.jpg" alt="" width="96" height="96"><span><h3>Stair basket</h3><p>Foldable with cotton handles</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+brzmmMeJv2i3_c8DliZB4Q" target="_blank" rel="noopener sponsored"><img class="thumb" src="find-5.jpg" alt="" width="96" height="96"><span><h3>Round cabinet knob</h3><p>Furniware · Pack of 10</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+HycgNWDBYwaA42lVd2WvOQ" target="_blank" rel="noopener sponsored"><img class="thumb" src="find-7.jpg" alt="" width="96" height="96"><span><h3>Velvet mini dress</h3><p>Karen Millen · Black</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+gaXQBXSS3vwqikbzQZTsUg" target="_blank" rel="noopener sponsored"><svg class="thumb illustration" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h52v29H6z M10 22h44v21H10z M14 26h36M14 30h36M14 34h36M14 38h36"/></svg><span><h3>Beige doormat</h3><p>JSEI · Non-slip runner</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+iRKija1TDsaX2b6_tA9wiQ" target="_blank" rel="noopener sponsored"><svg class="thumb illustration" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 44h24l-3 14H23z M32 44V14M32 31L17 18M32 36l16-15M32 24l8-12 M32 18Q23 10 32 4Q40 10 32 18 M22 23Q10 25 10 13Q22 12 22 23 M41 28Q42 15 54 15Q55 26 41 28 M29 35Q14 39 12 29Q23 25 29 35 M37 37Q44 28 54 33Q49 42 37 37"/></svg><span><h3>Faux olive tree</h3><p>6 ft · Adjustable branches</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+CiFnY9nlKvG2omUmWl4B4g" target="_blank" rel="noopener sponsored"><svg class="thumb illustration" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 29h14v6Q48 37 48 42v15H16V42Q16 37 25 35z M23 29h18v5H23z M32 29V5M28 29L16 7M35 29L46 6M30 29L25 9M22 42h20v10H22z"/></svg><span><h3>Rouge diffuser</h3><p>Maison Parfum · 2L</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+IagXwHjzDrFcWY9AZXtG0Q" target="_blank" rel="noopener sponsored"><svg class="thumb illustration" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 39l4-19q9 8 17 0l15 12 13 4q5 2 4 10H6z M7 40l52 1M20 26l11 8M25 23l12 8M9 30q8 1 9 10"/></svg><span><h3>Kids’ trainers</h3><p>M&amp;S · Freshfeet</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+ZTOTdAT4oEN9XbZzdQZoCg" target="_blank" rel="noopener sponsored"><img class="thumb" src="find-10.jpg" alt="" width="96" height="96"><span><h3>Munchkin lunch box</h3><p>Bento box with utensils</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+BLkJUO7pgm2EA_9pvK0bBw" target="_blank" rel="noopener sponsored"><svg class="thumb illustration" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18Q7 13 12 13h40q5 0 5 5v31H7zM24 13V8h16v5 M11 18h42v26H11zM36 18v26M36 30h17 M32 31a8 8 0 1 1-16 0 8 8 0 1 1 16 0M27 49v5h10v-5"/></svg><span><h3>OmieBox lunch box</h3><p>Insulated bento box</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+OM50KvU_-zIu4RxRewE7_g" target="_blank" rel="noopener sponsored"><img class="thumb" src="find-12.jpg" alt="" width="96" height="96"><span><h3>QV body wash</h3><p>For sensitive skin</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+EfZBHDMnuJj9xYyi7X79Ig" target="_blank" rel="noopener sponsored"><img class="thumb" src="find-13.jpg" alt="" width="96" height="96"><span><h3>QV body cream</h3><p>Daily moisturiser</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+XyDmZV24UnJKbf7uIStqkQ" target="_blank" rel="noopener sponsored"><svg class="thumb illustration" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 55V22h36v9H24v24z M10 55h18M14 18V12h26v3H24v3 M46 36v11M50 36v15M42 36v8"/></svg><span><h3>Gold basin tap</h3><p>Bathwest · Waterfall spout</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+ZNC0oXT5iO0G040k8M3jnw" target="_blank" rel="noopener sponsored"><img class="thumb" src="find-15.jpg" alt="" width="96" height="96"><span><h3>Crystal chandelier</h3><p>Vetrulus · LED ceiling light</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+Obtdz2Ohsxk0fgmHJMB_9A" target="_blank" rel="noopener sponsored"><svg class="thumb illustration" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 30C3 22 18 1 25 9Q35 22 24 30v25q-3 6-6 0z M39 7v16l6 7v25q3 6 6 0V30l5-7V7M45 7v13M50 7v13"/></svg><span><h3>Teak utensils</h3><p>Wooden cooking set</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+qtlaVgcgXsmstJJs1P2Q7A" target="_blank" rel="noopener sponsored"><img class="thumb" src="find-17.jpg" alt="" width="96" height="96"><span><h3>Touch-up paint pens</h3><p>Slobproof · Refillable</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+Vai41lX03kfBSCi4hxFoiw" target="_blank" rel="noopener sponsored"><svg class="thumb illustration" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17h52v35H6z M6 17l6-6h40l6 6M12 25h40M12 34h40M12 43h40M19 22v6M43 31v6M23 40v6"/></svg><span><h3>Foil organiser</h3><p>Qinglou · Wrap dispenser</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+VLjkjsd45VkXSQvanhQIUg" target="_blank" rel="noopener sponsored"><svg class="thumb illustration" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9h24l5 21H15z M32 30v16h12M44 38h6v17h-6zM20 35l-4 5M26 36v6M13 26H8M51 26h5"/></svg><span><h3>JACKYLED wall light</h3><p>Cordless and dimmable</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+bmwjU5tmrcy-9kjt1wEl-Q" target="_blank" rel="noopener sponsored"><img class="thumb" src="find-20.jpg" alt="" width="96" height="96"><span><h3>Slochi wall lights</h3><p>Rechargeable pair</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
   </div><div class="controls" hidden><button aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="polite"></output><button aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
@@ -343,7 +367,7 @@ function carousel(id){
       const panel=document.createElement('div');
       panel.className='slide';
       panel.append(...cards.slice(i*perPage,(i+1)*perPage));
-      if(id==='portraits')panel.style.setProperty('--photo','url("'+panel.firstElementChild.src+'")');
+      if(id==='portraits') panel.style.backgroundImage='url("'+panel.firstElementChild.src+'")';
       track.append(panel);
       dots.append(document.createElement('i'));
     }
@@ -451,7 +475,7 @@ for(const [id,title] of videos){
   slot.className='player';
   const play=document.createElement('button');
   play.setAttribute('aria-label','Play '+title);
-  play.innerHTML='<img loading="lazy" alt="" src="'+id+'.jpg"><svg aria-hidden="true" viewBox="0 0 68 48"><rect width="68" height="48" rx="13" fill="#49362eea"/><path d="M28 14L46 24 28 34Z" fill="#edca87"/></svg>';
+  play.innerHTML='<img alt="" src="'+id+'.jpg"><svg aria-hidden="true" viewBox="0 0 68 48"><rect width="68" height="48" rx="13" fill="#49362eea"/><path d="M28 14L46 24 28 34Z" fill="#edca87"/></svg>';
   slot.append(play);
   play.onclick=()=>{
     const frame=document.createElement('iframe');
