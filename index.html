@@ -165,7 +165,7 @@ section{scroll-margin-top:28px}
 .links a:hover,.links a:focus-visible{background:#392c1e;color:var(--ivory)}
 .links a[aria-current]{background:linear-gradient(135deg,#dfc184,#c59c52);color:#241a0d}
 .wrap section[id]{scroll-margin-top:var(--nav-offset,86px)}
-#finds{margin-top:28px}
+#videos{margin-top:28px}
 @media(max-width:630px){
  .links{padding:8px 0;margin-top:0;gap:2px 4px}
  .links a{padding:14px 8px;font-size:11px;letter-spacing:.025em}
@@ -221,13 +221,54 @@ section{scroll-margin-top:28px}
 </header>
 
 <nav class="links" aria-label="Main links">
-  <a href="#finds" aria-current="location">Shop my finds</a>
+  <a href="#videos" aria-current="location">Latest videos</a>
   <a href="#loved">Home reveals</a>
-  <a href="#videos">Latest videos</a>
-  <a href="https://interiorculturebyadiatoke.com" target="_blank" rel="noopener">Interior Culture</a>
   <a href="#family">My family</a>
+  <a href="#finds">Shop my finds</a>
+  <a href="https://interiorculturebyadiatoke.com" target="_blank" rel="noopener">My website</a>
   <a href="#brands">Work with me</a>
 </nav>
+
+<section id="videos" aria-labelledby="videos-title" aria-roledescription="carousel">
+  <div class="section-head">
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <h2 id="videos-title">Latest <em>videos</em></h2>
+  </div>
+  <div id="youtube"></div>
+  <div class="controls" hidden><button aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="polite"></output><button aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="watch-links"><a id="watch" class="channel" target="_blank" rel="noopener">Watch on YouTube</a><a class="channel" href="https://www.youtube.com/@adiatoke/videos" target="_blank" rel="noopener">View all on YouTube <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a></div>
+</section>
+
+<section id="loved">
+  <div class="section-head">
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <h2>Most loved <em>reveals</em></h2>
+    <p>Start here if you are new, my lovely. Every reveal from my MY HOME series is here, room by room, alongside the transformations everyone talks about.</p>
+  </div>
+  <div class="reels" id="reels">
+    <a class="reel" href="https://www.instagram.com/reel/Dd9LFpqMRT7/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>A client sees his transformed home</h3><p>124K views · the reaction says everything</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/Df2nSNyRy-e/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: hallway &amp; landing revamp</h3><p>66K views · beige, black, rich brown and gold</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/Df9x5dUxmqJ/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: oxblood bedroom transformation</h3><p>31K views · bold, sophisticated, unapologetically glam</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DgGDch-xTFl/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: kitchen refresh</h3><p>22K views · green dining chairs, beige barstools, gold details</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DgPjQ3UR25H/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: living room refresh</h3><p>24K views · intentional upgrades, a fresh perspective</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DgX-ZKMxBQK/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: bedroom reveal, a new era</h3><p>38K views · beige, cream and gold, soft and elegant</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DffF-_2MKVu/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>Burgundy velvet, gold details</h3><p>26K views · fashion in a luxurious interior</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+  </div><div class="controls" hidden><button aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="polite"></output><button aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="family" aria-labelledby="family-title" aria-roledescription="carousel">
+  <div class="section-head">
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <h2 id="family-title">My <em>family</em></h2>
+  </div>
+  <div class="family-frame">
+    <div id="portraits" tabindex="0" aria-label="Family photos"><img src="family-1.jpg" width="1024" height="1280" alt="Father and daughter smiling at each other in matching denim" loading="lazy" decoding="async"><img src="family-2.jpg" width="853" height="1280" alt="A girl in a blue dress and matching headband" loading="lazy" decoding="async"><img src="family-3.jpg" width="1024" height="1280" alt="Two siblings posing together in white" loading="lazy" decoding="async"><img src="family-4.jpg" width="1024" height="1280" alt="A family portrait in white" loading="lazy" decoding="async"></div>
+    <div class="controls" hidden><button aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="off"></output><button aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <button id="rotation" hidden type="button" aria-label="Pause slideshow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
+    </button>
+  </div>
+</section>
 
 <section id="finds">
   <div class="section-head">
@@ -259,46 +300,6 @@ section{scroll-margin-top:28px}
   </div><div class="controls" hidden><button aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="polite"></output><button aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
-<section id="loved">
-  <div class="section-head">
-    <div class="rule" aria-hidden="true"><i></i></div>
-    <h2>Most loved <em>reveals</em></h2>
-    <p>Start here if you are new, my lovely. Every reveal from my MY HOME series is here, room by room, alongside the transformations everyone talks about.</p>
-  </div>
-  <div class="reels" id="reels">
-    <a class="reel" href="https://www.instagram.com/reel/Dd9LFpqMRT7/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>A client sees his transformed home</h3><p>124K views · the reaction says everything</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/Df2nSNyRy-e/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: hallway &amp; landing revamp</h3><p>66K views · beige, black, rich brown and gold</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/Df9x5dUxmqJ/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: oxblood bedroom transformation</h3><p>31K views · bold, sophisticated, unapologetically glam</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/DgGDch-xTFl/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: kitchen refresh</h3><p>22K views · green dining chairs, beige barstools, gold details</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/DgPjQ3UR25H/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: living room refresh</h3><p>24K views · intentional upgrades, a fresh perspective</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/DgX-ZKMxBQK/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: bedroom reveal, a new era</h3><p>38K views · beige, cream and gold, soft and elegant</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/reel/DffF-_2MKVu/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>Burgundy velvet, gold details</h3><p>26K views · fashion in a luxurious interior</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
-  </div><div class="controls" hidden><button aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="polite"></output><button aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-</section>
-
-<section id="videos" aria-labelledby="videos-title" aria-roledescription="carousel">
-  <div class="section-head">
-    <div class="rule" aria-hidden="true"><i></i></div>
-    <h2 id="videos-title">Latest <em>videos</em></h2>
-  </div>
-  <div id="youtube"></div>
-  <div class="controls" hidden><button aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="polite"></output><button aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="watch-links"><a id="watch" class="channel" target="_blank" rel="noopener">Watch on YouTube</a><a class="channel" href="https://www.youtube.com/@adiatoke/videos" target="_blank" rel="noopener">View all on YouTube <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a></div>
-</section>
-
-<section id="family" aria-labelledby="family-title" aria-roledescription="carousel">
-  <div class="section-head">
-    <div class="rule" aria-hidden="true"><i></i></div>
-    <h2 id="family-title">My <em>family</em></h2>
-  </div>
-  <div class="family-frame">
-    <div id="portraits" tabindex="0" aria-label="Family photos"><img src="family-1.jpg" width="1024" height="1280" alt="Father and daughter smiling at each other in matching denim" loading="lazy" decoding="async"><img src="family-2.jpg" width="853" height="1280" alt="A girl in a blue dress and matching headband" loading="lazy" decoding="async"><img src="family-3.jpg" width="1024" height="1280" alt="Two siblings posing together in white" loading="lazy" decoding="async"><img src="family-4.jpg" width="1024" height="1280" alt="A family portrait in white" loading="lazy" decoding="async"></div>
-    <div class="controls" hidden><button aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="off"></output><button aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <button id="rotation" hidden type="button" aria-label="Pause slideshow">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
-    </button>
-  </div>
-</section>
 <section id="brands">
   <div class="brand-box">
     <h2>For brands, <em>let us create</em></h2>
