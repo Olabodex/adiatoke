@@ -197,20 +197,8 @@ section{scroll-margin-top:28px}
 #portraits .slide,#portraits:not(.carousel) img{flex:0 0 100%;aspect-ratio:4/5;position:relative;overflow:hidden}
 #portraits .slide img{position:relative;z-index:1}
 #portraits img{width:100%;height:100%;object-fit:contain;display:block}
-#portraits .slide{display:block;isolation:isolate;background:#fff center/contain no-repeat}
+#portraits .slide{display:block;isolation:isolate;background:#f7efe6 center/contain no-repeat}
 #portraits .slide:after{z-index:2;content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 26px 5px #49362e80}
-#portraits img.white-studio{--cutout:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NTMgMTI4MCIgd2lkdGg9Ijg1MyIgaGVpZ2h0PSIxMjgwIj4NCiAgPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0zMzQgNDMwIFEzMjcgNDAwIDM0NSAzNzMgUTM1MiAzNjEgMzgwIDM1OSBMMzkzIDM1MiBRNDA0IDM1NSA0MTQgMzY1IFE0NTAgMzc3IDQ0MSA0MzcgUTQ0NiA0NDQgNDMzIDQ3MSBMNDI1IDQ3MSBMNDI1IDUwMiBRNDM5IDQ5OCA0NDkgNTA5IFE1MDMgNTMyIDUwNiA1OTggTDU0MiA2OTAgUTU0NSA3MDggNTMzIDcxMSBMNTQwIDcyMiBMNTIwIDczNyBMNTI4IDc3NyBMNTI5IDc5NCBRNTQ5IDgwOSA1NDIgODQ0IFE1MzcgODU0IDUyNSA4NTAgTDUxMyA5NDQgTDQ1MSA5NDAgUTQ3NiA5NDcgNDkzIDk3OCBMNTI4IDEwMzIgUTU0NiAxMDMzIDU2MCAxMDUwIFE2MDQgMTEyOCA1NzMgMTE1MiBRNTQ3IDExNjIgNTMyIDExMDAgTDUwMSAxMDU5IEw1MDYgMTA1MyBRNDM4IDk5NyA0MDIgOTg1IFEzODkgOTc2IDM4NCA5NTMgTDM4NCAxMDcxIFE0MDIgMTA3MSAzOTAgMTA5OCBRNDAyIDExMjQgMzgwIDExNTEgUTM2NSAxMTg2IDMyNiAxMTc0IFEzMTQgMTE2MCAzMzYgMTEzMCBMMzQyIDEwODMgTDM0OSAxMDczIFEzMjUgOTk1IDMyMyA5MzQgTDI4MyA5MzAgTDI4MyA5MTYgTDI0OCA5MTEgTDI1NCA4MzAgUTIyNiA4MjUgMjQ4IDc3OCBMMjYyIDcyNyBMMjQ0IDcxNyBMMjQ3IDcxMiBMMjQxIDcwOSBMMjM4IDY4OCBRMjczIDU4MyAyOTIgNTQ5IFEzMDMgNTMwIDMyMSA1MjEgUTMyMCA1MDcgMzQxIDUwNSBMMzM4IDQ2NiBMMzMzIDQ1MiBRMzI5IDQzOSAzMzQgNDMwWiBNMzQxIDQ3MCBMMzQ0IDUwNCBMMzU0IDUwMSBaIE00MjIgNDgzIEw0MTYgNDk5IEw0MjMgNTAyIFoiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPg0KPC9zdmc+");-webkit-mask:var(--cutout) center/contain no-repeat;mask:var(--cutout) center/contain no-repeat}
-#portraits img.white-studio{transform-origin:42.5% 91.8%}
-#portraits .slide:has(.white-studio)::after{box-shadow:none}
-#portraits .slide:has(.white-studio)::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 4.1% 0.65% at 42% 91.75%,#51463980,transparent),
-    radial-gradient(ellipse 8% 1.5% at 43% 91.45%,#64595048,transparent),
-    radial-gradient(ellipse 7.5% 1.6% at 64% 90.5%,#665b5033,transparent),
-    radial-gradient(ellipse 28% 4.6% at 54% 90.8%,#95887a38,transparent),
-    linear-gradient(180deg,transparent 76%,#f7f6f4 90%,#fff);
-}
 #rotation{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#49362ecc;color:var(--champ);border:1px solid var(--line);cursor:pointer}
 #rotation svg{width:20px;display:block;margin:auto;fill:currentColor}
 @media(prefers-reduced-motion:no-preference){
@@ -316,7 +304,7 @@ section{scroll-margin-top:28px}
     <h2 id="family-title">My <em>family</em></h2>
   </div>
   <div class="family-frame">
-    <div id="portraits" tabindex="0" aria-label="Family photos"><img src="family-1.jpg" width="1024" height="1280" alt="Father and daughter smiling at each other in matching denim"><img class="white-studio" src="family-2.jpg" width="853" height="1280" alt="A girl in a blue dress and matching headband"><img src="family-3.jpg" width="1024" height="1280" alt="Two siblings posing together in white"><img src="family-4.jpg" width="1024" height="1280" alt="A family portrait in white"></div>
+    <div id="portraits" tabindex="0" aria-label="Family photos"><img src="family-1.jpg" width="1024" height="1280" alt="Father and daughter smiling at each other in matching denim"><img src="family-2.jpg" width="853" height="1280" alt="A girl in a blue dress and matching headband"><img src="family-3.jpg" width="1024" height="1280" alt="Two siblings posing together in white"><img src="family-4.jpg" width="1024" height="1280" alt="A family portrait in white"></div>
     <div class="controls" hidden><button aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="off"></output><button aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <button id="rotation" hidden type="button" aria-label="Pause slideshow">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
@@ -395,7 +383,7 @@ function carousel(id){
       const panel=document.createElement('div');
       panel.className='slide';
       panel.append(...cards.slice(i*perPage,(i+1)*perPage));
-      if(id==='portraits' && panel.firstElementChild.className!=='white-studio') panel.style.backgroundImage='url("'+panel.firstElementChild.src+'")';
+      if(id==='portraits') panel.style.backgroundImage='url("'+panel.firstElementChild.src+'")';
       track.append(panel);
       dots.append(document.createElement('i'));
     }
