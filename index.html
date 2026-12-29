@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="AdiatOke, luxury home, lifestyle and family. Shop my Amazon finds by room, watch my most loved home reveals, and work with me." />
+<link rel="icon" href="data:," />
+<title>AdiatOke, Shop My Finds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<meta name="author" content="Olabodex">
+<style>
+
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+:root{
+  --bg:#14100b; --bg2:#1c1610; --panel:#221a12; --panel2:#2a2015;
+  --line:rgba(201,164,92,.28); --linesoft:rgba(201,164,92,.14);
+  --gold:#c9a45c; --champ:#e9d6ab; --ivory:#f4ecdc; --muted:#bfae93; --faint:#8d7d64;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Avenir Next","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 50% -180px,rgba(201,164,92,.16),transparent 65%),var(--bg);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:700px;margin:0 auto;padding:0 20px 72px}
+.identity{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:min(86svh,780px);display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:56px max(22px,calc((100vw - 700px)/2 + 20px)) 38px;overflow:hidden;isolation:isolate}
+.portrait{position:absolute;inset:0;z-index:-1}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,11,.04) 34%,rgba(20,16,11,.38) 62%,rgba(20,16,11,.92) 100%),linear-gradient(90deg,rgba(20,16,11,.34),transparent 58%)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+@media(min-width:900px){
+  .identity{min-height:820px;justify-content:center;background:radial-gradient(720px 460px at 18% 30%,rgba(201,164,92,.17),transparent 68%),var(--bg)}
+  .portrait{left:auto;width:56vw;max-width:820px}
+  .portrait::after{background:linear-gradient(90deg,var(--bg) 0,rgba(20,16,11,.55) 12%,transparent 30%),linear-gradient(180deg,transparent 58%,rgba(20,16,11,.5) 100%)}
+  .portrait img{object-position:50% 12%}
+  .tagline{max-width:26rem}
+}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(3.4rem,11vw,5.6rem);line-height:.98;margin:0;text-shadow:0 3px 28px rgba(0,0,0,.55)}
+h1 em{font-style:italic;color:var(--champ)}
+.tagline{margin:14px 0 0;max-width:32rem;font-size:1.08rem;color:#efe3cb;text-shadow:0 2px 16px rgba(0,0,0,.65)}
+.tagline strong{color:#fff;font-weight:500}
+
+
+
+
+
+
+
+section{margin-top:58px}
+.section-head{text-align:center;margin-bottom:8px}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:14px}
+.rule::before,.rule::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.rule i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);display:block}
+.section-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,7vw,2.6rem);margin:0;line-height:1.1}
+.section-head h2 em{font-style:italic;color:var(--champ)}
+.section-head p{color:var(--muted);margin:10px auto 0;max-width:32rem}
+.shop-links{display:grid;gap:12px;margin-top:26px}
+@media(min-width:620px){.shop-links{grid-template-columns:1fr 1fr}}
+.shop-link{display:flex;align-items:center;gap:16px;text-decoration:none;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,#d9b878,#b98f45);color:#241a0d;transition:border-color .2s,transform .2s}
+.shop-link:hover,.shop-link:focus-visible{border-color:var(--champ);transform:translateY(-2px)}
+.shop-link h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin:0;line-height:1.15}
+.shop-link p{margin:2px 0 0;color:#4d3a1c;font-size:.92rem}
+.shop-link .arrow{margin-left:auto;color:#5d451d;font-size:1.3rem;flex:none}
+.reels{display:grid;gap:12px;margin-top:26px}
+.reel{display:flex;align-items:center;gap:18px;text-decoration:none;padding:18px 22px;border-radius:18px;border:1px solid var(--linesoft);background:linear-gradient(135deg,var(--panel2),var(--panel));transition:border-color .2s,transform .2s}
+.reel:hover,.reel:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+.play{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--champ)}
+.play svg{width:16px;height:16px;fill:currentColor;margin-left:2px}
+.reel h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin:0;line-height:1.2}
+.reel p{margin:2px 0 0;color:var(--faint);font-size:.88rem}
+.reel .arrow{margin-left:auto;color:var(--gold);font-size:1.25rem;flex:none}
+.brand-box{text-align:center;padding:38px 28px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(420px 200px at 50% -60px,rgba(201,164,92,.18),transparent 70%),linear-gradient(160deg,var(--panel2),var(--panel))}
+.brand-box h2{font-family:var(--serif);font-size:clamp(1.9rem,6.5vw,2.4rem);font-weight:600;margin:0 0 10px;line-height:1.12}
+.brand-box h2 em{font-style:italic;color:var(--champ)}
+.brand-box p{color:var(--muted);max-width:30rem;margin:0 auto 22px}
+.brand-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{font-family:var(--sans);font-size:.98rem;letter-spacing:.03em;padding:13px 26px;border-radius:999px;cursor:pointer;text-decoration:none;border:1px solid var(--gold);transition:all .2s;display:inline-block}
+.btn.solid{background:linear-gradient(135deg,#d9b878,#b98f45);color:#241a0d;font-weight:500}
+.btn.ghost{background:transparent;color:var(--champ)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:var(--champ)}
+footer{text-align:center;margin-top:56px;color:var(--faint);font-size:.88rem}
+footer .signoff{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--champ);margin-bottom:8px}
+footer p{margin:4px 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+html{overflow-x:clip}
+body{--faint:#bba689}
+
+
+.arrow{display:flex;align-items:center}
+section{scroll-margin-top:28px}
+:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px;margin:20px -6px 0}
+.carousel::-webkit-scrollbar{display:none}
+.slide{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;scroll-snap-align:center;flex:0 0 100%;min-width:0;align-content:center}
+.shop-links .slide{grid-template-columns:repeat(2,minmax(0,1fr))}
+.carousel a{min-height:114px}
+.shop-link p{color:#3c2a10;font-weight:400}
+.controls:not([hidden]){display:flex;align-items:center;justify-content:center;gap:18px;margin-top:13px}
+.controls button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);color:var(--champ);background:var(--bg2);border-radius:50%;cursor:pointer}
+.controls button:hover{border-color:var(--gold)}
+.controls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.controls output{display:flex;align-items:center;justify-content:center;gap:6px}
+.controls i{background:#736048;width:6px;height:6px;border-radius:8px;transition:width .2s}
+.controls i.active{width:19px;background:var(--gold)}
+@media(min-width:900px) and (max-width:1590px){
+ .identity{padding-left:clamp(45px,10vw,170px);min-height:clamp(610px,58vw,820px)}
+ .tagline{max-width:41vw}
+}
+@media(max-width:899px){
+ .identity{min-height:clamp(625px,86svh,850px);padding-top:clamp(285px,75vw,450px);padding-bottom:28px}
+ .portrait:after{background:linear-gradient(transparent 28%,rgba(20,16,11,.24) 42%,rgba(20,16,11,.87) 73%,var(--bg))}
+ .portrait img{object-position:50% 18%}
+ 
+ .tagline{font-size:1rem}
+}
+@media(max-width:619px){
+ .wrap{padding-inline:16px}
+ .shop-links .slide{grid-template-columns:minmax(0,1fr)}
+ .reel,.shop-link{padding:17px 15px;gap:12px}
+ .shop-link h3{font-size:1.34rem}
+ .reel h3{font-size:1.22rem}
+ .reel p,.shop-link p{line-height:1.4}
+ .brand-box{padding:28px 16px 12px}
+ .brand-actions .btn{width:100%;max-width:300px;padding-inline:10px}
+ 
+ 
+ 
+ .play{height:35px;width:35px}
+ .reel{gap:10px}
+ section{margin-top:42px}
+}
+@media(max-width:360px){.identity{padding-inline:16px}}
+@media(max-width:899px){
+ .identity{width:calc(100% + 32px);margin-left:-16px;padding-inline:20px}
+ 
+}
+@media(min-width:620px) and (max-width:899px){.identity{width:calc(100% + 40px);margin-left:-20px;padding-inline:36px}}
+
+
+#youtube{--width:87%;scroll-padding-inline:6px;scrollbar-width:none;mask-image:linear-gradient(90deg,black 92%,transparent)}
+#youtube .slide{flex-basis:var(--width);scroll-snap-align:start;overflow:hidden;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+#youtube:after{content:'';flex:0 0 calc(100% - var(--width) - 14px)}
+#youtube iframe{display:block;border:0;width:100%;aspect-ratio:16/9;height:auto;min-height:200px}
+#youtube .slide:focus-within{border-color:var(--champ)}
+#youtube:focus-within{mask-image:none}
+.channel{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:12px auto 0;min-height:44px;color:var(--champ);text-underline-offset:5px}
+.channel:hover{color:var(--ivory)}
+@media(max-width:619px){#youtube{--width:100%;mask-image:none}#youtube:after{display:none}}
+
+.player{position:relative;aspect-ratio:16/9;min-height:200px}
+.player button,.player img,#youtube .player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;padding:0;background:#14100b}
+.player button{cursor:pointer}
+.player svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px}
+.player button:hover rect{fill:#8a581c}
+.watch-links{display:flex;justify-content:center;flex-wrap:wrap;gap:0 20px;margin-top:10px}
+.watch-links .channel{margin:0;font-size:.91rem}
+@media(max-width:420px){.watch-links{gap:0 10px}.watch-links .channel{font-size:.82rem;gap:4px}}
+
+
+.links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:3px;padding:13px 0;margin-top:16px;position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 8px 14px -12px #000a}
+.links a{font:500 11.5px/1.2 var(--sans);letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;text-decoration:none;color:var(--champ);padding:13px 10px;border-radius:7px;transition:background-color .2s,color .2s}
+.links a:hover,.links a:focus-visible{background:#392c1e;color:var(--ivory)}
+.links a[aria-current]{background:linear-gradient(135deg,#dfc184,#c59c52);color:#241a0d}
+.wrap section[id]{scroll-margin-top:var(--nav-offset,86px)}
+#finds{margin-top:28px}
+@media(max-width:630px){
+ .links{padding:8px 0;margin-top:0;gap:2px 4px}
+ .links a{padding:14px 8px;font-size:11px;letter-spacing:.025em}
+ .wrap section[id]{scroll-margin-top:var(--nav-offset,118px)}
+}
+@media(max-width:374px){.links a{font-size:10px;padding-inline:5px}}
+
+@media(min-width:631px) and (max-width:730px){.links a{padding-inline:6px;font-size:10.5px}}
+@media(max-width:630px){.links{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.links a{padding-inline:0;font-size:clamp(9px,2.7vw,11px);letter-spacing:.01em}}
+.family-frame{position:relative;width:min(100%,52svh,470px);margin:26px auto 0}
+#portraits{padding:0;margin:0;gap:0;border-radius:18px;background:#211911;box-shadow:0 16px 36px #0004}
+#portraits:not(.carousel){display:flex;overflow-x:auto}
+#portraits .slide,#portraits:not(.carousel) img{flex:0 0 100%;aspect-ratio:4/5;position:relative;overflow:hidden}
+#portraits .slide img{position:absolute;inset:0}
+#portraits img{width:100%;height:100%;object-fit:contain;display:block}
+#portraits .slide:before{content:"";position:absolute;inset:-16px;background:var(--photo) center/cover;filter:blur(15px);z-index:-1}
+#portraits .slide{isolation:isolate}
+#portraits .slide:after{content:"";position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(8px);background:#14100b99;mask-image:linear-gradient(90deg,black,transparent 10%,transparent 90%,black),linear-gradient(black,transparent 6%,transparent 94%,black)}
+#rotation{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#14100bcc;color:var(--champ);border:1px solid var(--line);cursor:pointer}
+#rotation svg{width:20px;display:block;margin:auto;fill:currentColor}
+@media(prefers-reduced-motion:no-preference){
+ .carousel .slide{transition:opacity .38s ease,transform .48s cubic-bezier(.2,.7,.2,1)}
+ .carousel .slide:not(.current){opacity:.62;transform:scale(.965)}
+ #portraits .slide:not(.current){transform:scale(1);opacity:.35}
+ #portraits .current img{animation:portrait-in .8s ease-out both}
+ @keyframes portrait-in{from{transform:scale(1.035);opacity:.72}to{transform:none;opacity:1}}
+}
+
+.socials{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,350px);margin:24px 0 0 -5px;align-items:start}
+.socials a{display:grid;justify-items:center;gap:8px;color:#ead8b7;font-size:clamp(.75rem,1.5vw,.875rem);font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #120e09;border-radius:10px}
+.socials span{display:grid;place-items:center;width:min(100%,48px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(233,214,171,.55);color:white;background:rgba(20,16,11,.42);backdrop-filter:blur(8px);transition:border-color .2s,background .2s,transform .2s}
+.socials a:is(:hover,:focus-visible) span{border-color:var(--gold);background:var(--panel2);transform:translateY(-2px)}
+.socials svg{width:21px;height:21px;fill:currentColor}
+@media(max-width:600px){.socials{margin-left:0;max-width:320px}.socials span{max-width:44px}}
+</style>
+
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="identity">
+    <div class="portrait"><img src="hero-143445.jpg" alt="Adiat Oke smiling on the staircase of her home, wearing a beige knit top and leopard print skirt" /></div>
+    <h1>Adiat<em>Oke</em></h1>
+    <p class="tagline"><strong>Luxury home, lifestyle &amp; family.</strong> Soft living, intentional living, family at the heart of it all, and a clean, beautiful home, always.</p>
+    <nav class="socials" aria-label="Follow AdiatOke">
+      <a href="https://www.instagram.com/adiatoke/" target="_blank" rel="noopener" aria-label="AdiatOke on Instagram, 183K followers"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></span>183K</a>
+      <a href="https://www.tiktok.com/@adiatoke" target="_blank" rel="noopener" aria-label="AdiatOke on TikTok, 182K followers"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.3a5 5 0 0 1-3.5-4.1V1.6h-3.4v13.6a2.9 2.9 0 1 1-2-2.7V9a6.3 6.3 0 1 0 5.4 6.2V8.7a8.3 8.3 0 0 0 4.7 1.5V6.8c-.4 0-.8-.2-1.2-.5z"/></svg></span>182K</a>
+      <a href="https://www.facebook.com/adiatoke" target="_blank" rel="noopener" aria-label="AdiatOke on Facebook, 210K followers"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></span>210K</a>
+      <a href="https://www.youtube.com/@adiatoke" target="_blank" rel="noopener" aria-label="AdiatOke on YouTube, 11.4K subscribers"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.4 12 31 31 0 0 0 23 7.2zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg></span>11.4K</a>
+      <a href="https://www.pinterest.com/adiatoke/" target="_blank" rel="noopener" aria-label="AdiatOke on Pinterest, Follow"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.7 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3a4.6 4.6 0 0 0-4.7 4.6c0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.4.1-1.2-.6-2-2.3-2-3.8 0-3.1 2.2-5.9 6.5-5.9 3.4 0 6 2.4 6 5.7 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.3-1.1l-.6 2.3c-.2.9-.8 2-1.2 2.6A10 10 0 1 0 12 2z"/></svg></span>Follow</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="links" aria-label="Main links">
+  <a href="#finds" aria-current="location">Shop my finds</a>
+  <a href="#loved">Home reveals</a>
+  <a href="#videos">Latest videos</a>
+  <a href="https://interiorculturebyadiatoke.com" target="_blank" rel="noopener">Interior Culture</a>
+  <a href="#family">My family</a>
+  <a href="#brands">Work with me</a>
+</nav>
+
+<section id="finds">
+  <div class="section-head">
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <h2>Shop <em>my finds</em></h2>
+    <p>All of them, gathered together. Tap a find below to shop it directly.</p>
+  </div>
+  <div class="shop-links" id="shop-links">
+    <a class="shop-link" href="https://on.ltk.com/+gaXQBXSS3vwqikbzQZTsUg" target="_blank" rel="noopener sponsored"><span><h3>Shop the Doormat</h3><p>Tap to shop my doormat</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+iRKija1TDsaX2b6_tA9wiQ" target="_blank" rel="noopener sponsored"><span><h3>Shop the Plant</h3><p>Tap to shop my plant</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+lpjjkRcGzl9LB0jKIAOQ_w" target="_blank" rel="noopener sponsored"><span><h3>Shop Adoniah’s Shoe Box</h3><p>Shoe storage organiser, holds 16 pairs</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+CiFnY9nlKvG2omUmWl4B4g" target="_blank" rel="noopener sponsored"><span><h3>Shop the Diffuser</h3><p>Maison Parfum Rouge scented diffuser, 2L</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+brzmmMeJv2i3_c8DliZB4Q" target="_blank" rel="noopener sponsored"><span><h3>Shop the Round Handle</h3><p>Tap to shop my round handle</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+KrjpD5jlrSU_rwsvZEeEUQ" target="_blank" rel="noopener sponsored"><span><h3>Shop the Stairs Basket</h3><p>Foldable stair basket with cotton handles</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+HycgNWDBYwaA42lVd2WvOQ" target="_blank" rel="noopener sponsored"><span><h3>Shop the Velvet Dress</h3><p>Karen Millen velvet and satin mini dress, the burgundy one you loved, linked in black</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+IagXwHjzDrFcWY9AZXtG0Q" target="_blank" rel="noopener sponsored"><span><h3>Shop the Kids’ Trainers</h3><p>M&amp;S chunky Freshfeet riptape trainers</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+fpTFgDUbopQPBMEUMkn1Bw" target="_blank" rel="noopener sponsored"><span><h3>Shop the Cabinet Handles</h3><p>My kitchen cabinet handles</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+ZTOTdAT4oEN9XbZzdQZoCg" target="_blank" rel="noopener sponsored"><span><h3>Shop the Lunch Box</h3><p>Tap to shop this lunch box</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+BLkJUO7pgm2EA_9pvK0bBw" target="_blank" rel="noopener sponsored"><span><h3>Shop the Other Lunch Box</h3><p>Tap to shop the second lunch box</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+OM50KvU_-zIu4RxRewE7_g" target="_blank" rel="noopener sponsored"><span><h3>Shop the QV Body Wash</h3><p>Tap to shop the QV body wash</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+EfZBHDMnuJj9xYyi7X79Ig" target="_blank" rel="noopener sponsored"><span><h3>Shop the QV Body Cream</h3><p>Tap to shop the QV body cream</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+XyDmZV24UnJKbf7uIStqkQ" target="_blank" rel="noopener sponsored"><span><h3>Shop the Gold Bathroom Tap</h3><p>Tap to shop my gold bathroom tap</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+ZNC0oXT5iO0G040k8M3jnw" target="_blank" rel="noopener sponsored"><span><h3>Shop the Crystal Chandelier</h3><p>Tap to shop my crystal chandelier</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+Obtdz2Ohsxk0fgmHJMB_9A" target="_blank" rel="noopener sponsored"><span><h3>Shop the Wooden Spoon</h3><p>Tap to shop the wooden spoon</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+qtlaVgcgXsmstJJs1P2Q7A" target="_blank" rel="noopener sponsored"><span><h3>Shop the Touch Up Paint Pen</h3><p>Tap to shop the touch up paint pen</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+Vai41lX03kfBSCi4hxFoiw" target="_blank" rel="noopener sponsored"><span><h3>Shop the Organiser</h3><p>Tap to shop the organiser</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+VLjkjsd45VkXSQvanhQIUg" target="_blank" rel="noopener sponsored"><span><h3>Shop the Wall Light</h3><p>Tap to shop my wall light</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="shop-link" href="https://on.ltk.com/+bmwjU5tmrcy-9kjt1wEl-Q" target="_blank" rel="noopener sponsored"><span><h3>Shop the Wall Light</h3><p>Tap to shop my wall light</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+  </div><div class="controls" hidden><button aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="polite"></output><button aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="loved">
+  <div class="section-head">
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <h2>Most loved <em>reveals</em></h2>
+    <p>Start here if you are new, my lovely. Every reveal from my MY HOME series is here, room by room, alongside the transformations everyone talks about.</p>
+  </div>
+  <div class="reels" id="reels">
+    <a class="reel" href="https://www.instagram.com/reel/Dd9LFpqMRT7/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>A client sees his transformed home</h3><p>124K views · the reaction says everything</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/Df2nSNyRy-e/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: hallway &amp; landing revamp</h3><p>66K views · beige, black, rich brown and gold</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/Df9x5dUxmqJ/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: oxblood bedroom transformation</h3><p>31K views · bold, sophisticated, unapologetically glam</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DgGDch-xTFl/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: kitchen refresh</h3><p>22K views · green dining chairs, beige barstools, gold details</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DgPjQ3UR25H/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: living room refresh</h3><p>24K views · intentional upgrades, a fresh perspective</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DgX-ZKMxBQK/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>MY HOME: bedroom reveal, a new era</h3><p>38K views · beige, cream and gold, soft and elegant</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/reel/DffF-_2MKVu/" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span><h3>Burgundy velvet, gold details</h3><p>26K views · fashion in a luxurious interior</p></span><span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+  </div><div class="controls" hidden><button aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="polite"></output><button aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section id="videos" aria-labelledby="videos-title" aria-roledescription="carousel">
+  <div class="section-head">
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <h2 id="videos-title">Latest <em>videos</em></h2>
+  </div>
+  <div id="youtube"></div>
+  <div class="controls" hidden><button aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="polite"></output><button aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="watch-links"><a id="watch" class="channel" target="_blank" rel="noopener">Watch on YouTube</a><a class="channel" href="https://www.youtube.com/@adiatoke/videos" target="_blank" rel="noopener">View all on YouTube <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a></div>
+</section>
+
+<section id="family" aria-labelledby="family-title" aria-roledescription="carousel">
+  <div class="section-head">
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <h2 id="family-title">My <em>family</em></h2>
+  </div>
+  <div class="family-frame">
+    <div id="portraits" tabindex="0" aria-label="Family photos"><img src="family-1.jpg" width="1024" height="1280" alt="Father and daughter smiling at each other in matching denim" loading="lazy" decoding="async"><img src="family-2.jpg" width="853" height="1280" alt="A girl in a blue dress and matching headband" loading="lazy" decoding="async"><img src="family-3.jpg" width="1024" height="1280" alt="Two siblings posing together in white" loading="lazy" decoding="async"><img src="family-4.jpg" width="1024" height="1280" alt="A family portrait in white" loading="lazy" decoding="async"></div>
+    <div class="controls" hidden><button aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><output aria-live="off"></output><button aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <button id="rotation" hidden type="button" aria-label="Pause slideshow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
+    </button>
+  </div>
+</section>
+<section id="brands">
+  <div class="brand-box">
+    <h2>For brands, <em>let us create</em></h2>
+    <p>Luxury home, lifestyle, family, fashion and beauty, shared with a devoted community of VIPs across Instagram, TikTok, Facebook, YouTube and Pinterest. For paid collaborations and gifting that fits my home, my inbox is open.</p>
+    <p style="margin-bottom:8px">My booking email is</p>
+    <p style="margin-bottom:22px"><a href="mailto:adiatoke2@gmail.com" style="font-family:var(--serif);font-size:clamp(1.35rem,5.5vw,1.8rem);color:var(--champ);text-decoration:none;word-break:break-all">adiatoke2@gmail.com</a></p>
+    <div class="brand-actions">
+      <button class="btn solid" type="button" id="copyEmail">Copy my email address</button>
+      <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=adiatoke2@gmail.com&amp;su=Brand%20collaboration%20with%20AdiatOke" target="_blank" rel="noopener">Write to me in Gmail</a>
+    </div>
+    <p id="copyNote" role="status" aria-live="polite" style="margin:16px 0 0;min-height:1.2em;font-size:.92rem"></p>
+  </div>
+</section>
+
+<footer>
+  <p class="signoff">Soft living. Intentional living. Family. Beautiful living.</p>
+  <p>@adiatoke on every platform, my VIPs know where to find me.</p>
+  <p>Some product links may earn a small commission at no extra cost to you. Thank you for shopping my finds.</p>
+</footer>
+</main>
+<script>
+const small=matchMedia('(max-width:619px)');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function carousel(id){
+  const track=document.getElementById(id);
+  const cards=Array.from(track.children);
+  const controls=track.nextElementSibling;
+  const [prev,next]=controls.querySelectorAll('button');
+  const dots=controls.querySelector('output');
+  let selected=0,perPage=1;
+  function render(){
+    const first=selected*perPage;
+    perPage=(id==='youtube'||id==='portraits')?1:id==='shop-links'&&!small.matches?4:2;
+    const groups=Math.ceil(cards.length/perPage);
+    selected=Math.floor(first/perPage);
+    track.replaceChildren();
+    dots.replaceChildren();
+    for(let i=0;i<groups;i++){
+      const panel=document.createElement('div');
+      panel.className='slide';
+      panel.append(...cards.slice(i*perPage,(i+1)*perPage));
+      if(id==='portraits')panel.style.setProperty('--photo','url("'+panel.firstElementChild.src+'")');
+      track.append(panel);
+      dots.append(document.createElement('i'));
+    }
+    track.classList.add('carousel');
+    controls.hidden=false;
+    go(selected,false);
+    mark();
+  }
+  function mark(){
+    if(id==='youtube'){
+      document.querySelector('#watch').href='https://www.youtube.com/watch?v='+videos[selected][0];
+    }
+    Array.from(track.children).forEach((el,i)=>el.classList.toggle('current',i===selected));
+    const label='Slide '+(selected+1)+' of '+track.children.length;
+    dots.setAttribute('aria-label',label);
+    Array.from(dots.children).forEach((el,i)=>el.classList.toggle('active',i===selected));
+  }
+  function go(index,animate=true){
+    const n=track.children.length;
+    const panel=track.children[(index+n)%n];
+    track.scrollTo({left:panel.offsetLeft-track.firstElementChild.offsetLeft,behavior:animate&&!reduced.matches?'smooth':'instant'});
+  }
+  track.addEventListener('scroll',()=>{
+    const step=track.children[1].offsetLeft-track.firstElementChild.offsetLeft;
+    const i=Math.max(0,Math.min(track.children.length-1,Math.round(track.scrollLeft/step)));
+    if(selected!==i){
+      if(id==='youtube'){
+        const slot=cards[selected];
+        slot.querySelector('iframe')?.remove();
+        slot.querySelector('button').hidden=false;
+      }
+      selected=i;
+      mark();
+    }
+  },{passive:true});
+  track.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    const i=(selected+(e.key==='ArrowRight'?1:-1)+track.children.length)%track.children.length;
+    track.children[i].querySelector("a,button:not([hidden]),iframe")?.focus({preventScroll:true});
+    go(i);
+  });
+  prev.onclick=()=>go(selected-1);
+  next.onclick=()=>go(selected+1);
+  if(id==='shop-links')small.addEventListener('change',render);
+  render();
+  if(id==='portraits'){
+    const toggle=document.querySelector('#rotation');
+    let timer,visible=false,paused=reduced.matches,hover=false;
+    toggle.hidden=false;
+    function schedule(){
+      clearTimeout(timer);
+      toggle.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');
+      toggle.title=toggle.getAttribute('aria-label');
+      toggle.querySelector('path').setAttribute('d',paused?'M7 4l13 8-13 8z':'M7 5h3v14H7zm7 0h3v14h-3z');
+      if(visible&&!document.hidden&&!paused&&!hover){
+        timer=setTimeout(()=>{go(selected+1,selected<cards.length-1);schedule()},5000);
+      }
+    }
+    toggle.onclick=()=>{paused=!paused;schedule()};
+    const pause=()=>{paused=true;schedule()};
+    track.addEventListener('pointerdown',pause);
+    track.addEventListener('keydown',pause);
+    track.addEventListener('focus',pause);
+    controls.addEventListener('click',pause);
+    track.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule()}});
+    track.addEventListener('pointerleave',()=>{hover=false;schedule()});
+    reduced.addEventListener('change',()=>{if(reduced.matches)pause()});
+    document.addEventListener('visibilitychange',schedule);
+    new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.45;schedule()},{threshold:[0,.45]}).observe(track);
+    schedule();
+  }
+}
+carousel('shop-links');
+carousel('reels');
+carousel('portraits');
+document.querySelector('#copyEmail').onclick=async()=>{
+  const email=document.querySelector('a[href^="mailto:"]');
+  const note=document.querySelector('#copyNote');
+  try{
+    await navigator.clipboard.writeText(email.textContent.trim());
+    note.textContent='Email address copied.';
+  }catch{
+    const range=document.createRange();
+    range.selectNodeContents(email);
+    const selection=getSelection();
+    selection.removeAllRanges();selection.addRange(range);
+    note.textContent='Email selected. Choose Copy to save it.';
+  }
+};
+
+
+const videos = [
+  ['uLIhfKIgbyY','My bedroom reveal','9:31'],
+  ['YX_KUAFzFH8','Hallway & landing reveal','14:08'],
+  ['bxL8_Qhts2E','My son’s bedroom reveal','7:41'],
+  ['VxkN5Vcdp8Q','My daughter’s bedroom reveal','5:28'],
+  ['B_lpQetCOhg','Kitchen & dining refresh','7:13'],
+  ['bsxrZNonZCw','I’m back, a new chapter','5:02']
+];
+
+const youtubeOrigin='https://www.youtube-nocookie.com';
+for(const [id,title] of videos){
+  const slot=document.createElement('div');
+  slot.className='player';
+  const play=document.createElement('button');
+  play.setAttribute('aria-label','Play '+title);
+  play.innerHTML='<img loading="lazy" alt="" src="'+id+'.jpg"><svg aria-hidden="true" viewBox="0 0 68 48"><rect width="68" height="48" rx="13" fill="#19130dea"/><path d="M28 14L46 24 28 34Z" fill="#f6e3bb"/></svg>';
+  slot.append(play);
+  play.onclick=()=>{
+    const frame=document.createElement('iframe');
+    frame.title=title;
+    frame.allowFullscreen=true;
+    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; web-share';
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.src=youtubeOrigin+'/embed/'+id+'?autoplay=1&playsinline=1&controls=1&rel=0';
+    play.hidden=true;
+    slot.append(frame);
+    frame.focus();
+  };
+  document.getElementById('youtube').append(slot);
+}
+carousel('youtube');
+
+
+const menu=document.querySelector('.links');
+const tabs=[...menu.querySelectorAll('a[href^="#"]')];
+const destinations=tabs.map(tab=>document.querySelector(tab.hash));
+function trackSection(){
+  const edge=menu.offsetHeight+36;
+  let active=0;
+  destinations.forEach((section,i)=>{
+    if(section.getBoundingClientRect().top<=edge)active=i;
+  });
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)active=tabs.length-1;
+  tabs.forEach((tab,i)=>{
+    if(i===active)tab.setAttribute('aria-current','location');
+    else tab.removeAttribute('aria-current');
+  });
+}
+function sizeMenu(){
+  document.documentElement.style.setProperty('--nav-offset',(menu.offsetHeight+16)+'px');
+  trackSection();
+}
+new ResizeObserver(sizeMenu).observe(menu);
+window.addEventListener('scroll',trackSection,{passive:true});
+sizeMenu();
+</script>
+</body></html>
