@@ -198,6 +198,15 @@ section{scroll-margin-top:28px}
 #portraits .slide img{position:relative;z-index:1}
 #portraits img{width:100%;height:100%;object-fit:contain;display:block}
 #portraits .slide{display:block;isolation:isolate;background:#f7efe6 center/contain no-repeat}
+/* Continue the studio backdrop along each side of the narrower portrait. */
+#portraits .studio-portrait{
+  background:linear-gradient(#dee2e5,#e0e4e7,#e0e4e7,#e0e4e7,#e2e3e5,#e1e3e7,#dee2e5,#dbdfe2,#dadee1,#d9dce1,#d8dbe0,#d9dce1,#d9dce1,#dadde2,#dbdee2,#dcdfe3,#dcdfe4) left/50% 100% no-repeat,
+             linear-gradient(#d8dde1,#d2d7dd,#ccd3db,#c9d0d8,#ccd0d9,#cdd1da,#cfd4da,#d0d5db,#d0d5db,#cdd2d8,#caced7,#cfd4da,#d7dbe0,#d5dbe0,#dce0e3,#dfe3e6,#dfe3e6) right/50% 100% no-repeat;
+}
+#portraits .studio-portrait img{
+  -webkit-mask-image:linear-gradient(90deg,transparent 8.5%,black 13%,black 87%,transparent 91.5%);
+  mask-image:linear-gradient(90deg,transparent 8.5%,black 13%,black 87%,transparent 91.5%);
+}
 #portraits .slide:after{z-index:2;content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 26px 5px #49362e80}
 #rotation{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#49362ecc;color:var(--champ);border:1px solid var(--line);cursor:pointer}
 #rotation svg{width:20px;display:block;margin:auto;fill:currentColor}
@@ -383,7 +392,8 @@ function carousel(id){
       const panel=document.createElement('div');
       panel.className='slide';
       panel.append(...cards.slice(i*perPage,(i+1)*perPage));
-      if(id==='portraits') panel.style.backgroundImage='url("'+panel.firstElementChild.src+'")';
+      if(id==='portraits' && panel.firstElementChild.src?.endsWith('/family-2.jpg')) panel.classList.add('studio-portrait');
+      else if(id==='portraits') panel.style.backgroundImage='url("'+panel.firstElementChild.src+'")';
       track.append(panel);
       dots.append(document.createElement('i'));
     }
